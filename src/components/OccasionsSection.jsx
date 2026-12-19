@@ -16,8 +16,8 @@ function TiltOccasionCard({ occ, idx, isActive, onSelect }) {
   const spotlightX = useMotionValue(50);
   const spotlightY = useMotionValue(50);
 
-  const rotateX = useSpring(mouseY, { stiffness: 220, damping: 24 });
-  const rotateY = useSpring(mouseX, { stiffness: 220, damping: 24 });
+  const rotateX = useSpring(mouseY, { stiffness: 150, damping: 22, mass: 0.8 });
+  const rotateY = useSpring(mouseX, { stiffness: 150, damping: 22, mass: 0.8 });
 
   const spotlight = useMotionTemplate`radial-gradient(320px circle at ${spotlightX}% ${spotlightY}%, rgba(200, 169, 126, 0.22), transparent 70%)`;
 
@@ -43,15 +43,15 @@ function TiltOccasionCard({ occ, idx, isActive, onSelect }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 32 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.18 }}
+      initial={{ opacity: 0, y: 28, clipPath: 'inset(10% 0% 0% 0% round 16px)' }}
+      whileInView={{ opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0% round 16px)' }}
+      viewport={{ once: true, amount: 0.16 }}
       transition={{
-        duration: 0.65,
+        duration: 0.8,
         delay: idx * 0.08,
-        ease: [0.22, 1, 0.36, 1],
+        ease: [0.16, 1, 0.3, 1],
       }}
-      style={{ perspective: 1000 }}
+      style={{ perspective: 1100 }}
     >
       <motion.button
         ref={cardRef}
@@ -94,7 +94,10 @@ function TiltOccasionCard({ occ, idx, isActive, onSelect }) {
         </div>
 
         {/* Bottom Content */}
-        <div className="absolute inset-x-0 bottom-0 p-6">
+        <div
+          style={{ transform: 'translateZ(22px)' }}
+          className="absolute inset-x-0 bottom-0 p-6"
+        >
           <div className="flex items-end justify-between gap-4">
             <div>
               <h3 className="font-serif text-2xl text-[#F7F5F0] group-hover:text-[#DEC5A1] transition-colors">

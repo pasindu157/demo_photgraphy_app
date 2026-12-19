@@ -176,6 +176,13 @@ export default function PackagesAndBooking({
                   : 'bg-[#18181B] border-white/10 hover:border-[#C8A97E]/40'
               }`}
             >
+              {isSelected && (
+                <motion.div
+                  layoutId="selectedPackageRing"
+                  transition={{ type: 'spring', stiffness: 280, damping: 28 }}
+                  className="pointer-events-none absolute -inset-[1px] rounded-2xl ring-2 ring-[#C8A97E]/75"
+                />
+              )}
               {pkg.featured && (
                 <span className="absolute -top-3 left-7 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#C8A97E] text-[#0F0F11] text-[10px] font-semibold uppercase tracking-wider shadow-md">
                   <Sparkles className="w-3 h-3" />

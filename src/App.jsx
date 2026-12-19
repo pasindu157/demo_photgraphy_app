@@ -7,6 +7,7 @@ import PortfolioGallery from './components/PortfolioGallery';
 import PackagesAndBooking from './components/PackagesAndBooking';
 import TestimonialsAndFooter from './components/TestimonialsAndFooter';
 import DemoNoticeModal from './components/DemoNoticeModal';
+import CursorGlow from './components/CursorGlow';
 
 const FAVORITES_STORAGE_KEY = 'lumiere_studio_favorites';
 
@@ -70,6 +71,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#0F0F11] text-[#F7F5F0] overflow-x-clip">
+        <CursorGlow />
         <Navbar
         favoritesCount={favorites.length}
         showFavoritesOnly={showFavoritesOnly}

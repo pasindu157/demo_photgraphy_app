@@ -237,13 +237,14 @@ export default function PortfolioGallery({
                 <motion.div
                   key={photo.id}
                   layout
-                  initial={{ opacity: 0, scale: 0.92, y: 18 }}
+                  initial={{ opacity: 0, scale: 0.94, y: 16 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
+                  exit={{ opacity: 0, scale: 0.92 }}
                   transition={{
-                    duration: 0.4,
-                    delay: Math.min(idx * 0.04, 0.25),
-                    ease: [0.22, 1, 0.36, 1],
+                    layout: { type: 'spring', stiffness: 200, damping: 26 },
+                    duration: 0.45,
+                    delay: Math.min(idx * 0.035, 0.22),
+                    ease: [0.16, 1, 0.3, 1],
                   }}
                   whileHover={{ y: -6 }}
                   onClick={() => {
@@ -368,45 +369,86 @@ export default function PortfolioGallery({
                 <X className="w-4 h-4" />
               </button>
 
-              {/* Image Side with Directional Slide */}
-              <div className="lg:col-span-8 relative bg-[#0F0F11] flex items-center justify-center min-h-[320px] max-h-[75vh] overflow-hidden">
-                <AnimatePresence mode="wait" custom={slideDirection}>
-                  <motion.img
-                    key={activePhoto.id}
-                    custom={slideDirection}
-                    variants={slideVariants}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    src={activePhoto.image}
-                    alt={activePhoto.title}
-                    className="w-full h-full max-h-[75vh] object-contain"
-                  />
-                </AnimatePresence>
+              {/* Image Side with Directional Slide & Filmstrip */}
+              <div className="lg:col-span-8 relative bg-[#0F0F11] flex flex-col justify-between min-h-[340px] max-h-[82vh] overflow-hidden">
+                <div className="relative flex-1 flex items-center justify-center overflow-hidden p-2">
+                  <AnimatePresence mode="wait" custom={slideDirection}>
+                    <motion.img
+                      key={activePhoto.id}
+                      custom={slideDirection}
+                      variants={slideVariants}
+                      initial="enter"
+                      animate="center"
+                      exit="exit"
+                      src={activePhoto.image}
+                      alt={activePhoto.title}
+                      className="w-full h-full max-h-[64vh] object-contain"
+                    />
+                  </AnimatePresence>
 
+                  {filteredPhotos.length > 1 && (
+                    <>
+                      <motion.button
+                        type="button"
+                        whileHover={{ scale: 1.08 }}
+                        whileTap={{ scale: 0.92 }}
+                        onClick={handlePrev}
+                        aria-label="Previous photo"
+                        className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0F0F11]/75 border border-white/15 text-[#F7F5F0] hover:border-[#C8A97E] flex items-center justify-center cursor-pointer"
+                      >
+                        <ChevronLeft className="w-5 h-5" />
+                      </motion.button>
+                      <motion.button
+                        type="button"
+                        whileHover={{ scale: 1.08 }}
+                        whileTap={{ scale: 0.92 }}
+                        onClick={handleNext}
+                        aria-label="Next photo"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0F0F11]/75 border border-white/15 text-[#F7F5F0] hover:border-[#C8A97E] flex items-center justify-center cursor-pointer"
+                      >
+                        <ChevronRight className="w-5 h-5" />
+                      </motion.button>
+                    </>
+                  )}
+                </div>
+
+                {/* Interactive Filmstrip Thumbnail Bar */}
                 {filteredPhotos.length > 1 && (
-                  <>
-                    <motion.button
-                      type="button"
-                      whileHover={{ scale: 1.08 }}
-                      whileTap={{ scale: 0.92 }}
-                      onClick={handlePrev}
-                      aria-label="Previous photo"
-                      className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0F0F11]/75 border border-white/15 text-[#F7F5F0] hover:border-[#C8A97E] flex items-center justify-center cursor-pointer"
-                    >
-                      <ChevronLeft className="w-5 h-5" />
-                    </motion.button>
-                    <motion.button
-                      type="button"
-                      whileHover={{ scale: 1.08 }}
-                      whileTap={{ scale: 0.92 }}
-                      onClick={handleNext}
-                      aria-label="Next photo"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0F0F11]/75 border border-white/15 text-[#F7F5F0] hover:border-[#C8A97E] flex items-center justify-center cursor-pointer"
-                    >
-                      <ChevronRight className="w-5 h-5" />
-                    </motion.button>
-                  </>
+                  <div className="border-t border-white/10 bg-[#121215]/90 px-4 py-2.5 flex items-center gap-2 overflow-x-auto">
+                    {filteredPhotos.map((thumb, tIdx) => {
+                      const isCurrent = thumb.id === activePhoto.id;
+                      return (
+                        <button
+                          key={thumb.id}
+                          type="button"
+                          onClick={() => {
+                            setSlideDirection(tIdx > activeIndex ? 1 : -1);
+                            setActivePhotoId(thumb.id);
+                          }}
+                          className="relative shrink-0 w-12 h-12 rounded-lg overflow-hidden cursor-pointer focus:outline-none"
+                        >
+                          <img
+                            src={thumb.image}
+                            alt={thumb.title}
+                            className={`w-full h-full object-cover transition-opacity ${
+                              isCurrent ? 'opacity-100' : 'opacity-45 hover:opacity-80'
+                            }`}
+                          />
+                          {isCurrent && (
+                            <motion.span
+                              layoutId="activeFilmstripThumb"
+                              transition={{
+                                type: 'spring',
+                                stiffness: 360,
+                                damping: 28,
+                              }}
+                              className="absolute inset-0 rounded-lg ring-2 ring-inset ring-[#C8A97E]"
+                            />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
                 )}
               </div>
 
