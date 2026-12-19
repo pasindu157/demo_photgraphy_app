@@ -17,7 +17,7 @@ const BOOKINGS_STORAGE_KEY = 'lumiere_studio_bookings';
 function AnimatedPrice({ value }) {
   const spring = useSpring(value, { stiffness: 140, damping: 20 });
   const display = useTransform(spring, (latest) =>
-    `$${Math.round(latest).toLocaleString()}`
+    `LKR ${Math.round(latest).toLocaleString()}`
   );
 
   useEffect(() => {
@@ -193,7 +193,7 @@ export default function PackagesAndBooking({
 
                 <div className="mt-6 pb-6 border-b border-white/10 flex items-baseline gap-2">
                   <span className="font-serif text-4xl text-[#C8A97E]">
-                    ${pkg.price.toLocaleString()}
+                    LKR {pkg.price.toLocaleString()}
                   </span>
                   <span className="text-xs text-[#9A958E]">
                     / {pkg.duration}
@@ -295,7 +295,7 @@ export default function PackagesAndBooking({
                 </span>{' '}
                 ({confirmedBooking.packageName}) is confirmed at an estimated{' '}
                 <span className="text-[#C8A97E] font-medium">
-                  ${confirmedBooking.total.toLocaleString()}
+                  LKR {confirmedBooking.total.toLocaleString()}
                 </span>
                 .
               </p>
@@ -354,7 +354,7 @@ export default function PackagesAndBooking({
                     >
                       {PACKAGES.map((pkg) => (
                         <option key={pkg.id} value={pkg.id}>
-                          {pkg.name} (${pkg.price.toLocaleString()})
+                          {pkg.name} (LKR {pkg.price.toLocaleString()})
                         </option>
                       ))}
                     </select>
@@ -386,7 +386,7 @@ export default function PackagesAndBooking({
                               {addon.name}
                             </span>
                             <span className="text-xs text-[#C8A97E] font-semibold">
-                              +${addon.price}
+                              +LKR {addon.price.toLocaleString()}
                             </span>
                           </div>
                           <p className="text-[11px] text-[#9A958E] mt-1">
@@ -420,7 +420,7 @@ export default function PackagesAndBooking({
                       type="text"
                       value={location}
                       onChange={(e) => setLocation(e.target.value)}
-                      placeholder="e.g. Botanical Gardens or Studio A"
+                      placeholder="e.g. Galle Face Hotel or Colombo 07 Studio"
                       className="w-full px-4 py-3 rounded-xl bg-[#0F0F11] border border-white/10 focus:border-[#C8A97E] focus:outline-none text-sm text-[#F7F5F0] placeholder:text-[#9A958E]/60"
                     />
                   </div>
@@ -434,7 +434,7 @@ export default function PackagesAndBooking({
                       required
                       value={clientName}
                       onChange={(e) => setClientName(e.target.value)}
-                      placeholder="Elena Vance"
+                      placeholder="Kavinda Perera"
                       className="w-full px-4 py-3 rounded-xl bg-[#0F0F11] border border-white/10 focus:border-[#C8A97E] focus:outline-none text-sm text-[#F7F5F0] placeholder:text-[#9A958E]/60"
                     />
                   </div>
@@ -448,7 +448,7 @@ export default function PackagesAndBooking({
                       required
                       value={clientEmail}
                       onChange={(e) => setClientEmail(e.target.value)}
-                      placeholder="elena@example.com"
+                      placeholder="kavinda@example.lk"
                       className="w-full px-4 py-3 rounded-xl bg-[#0F0F11] border border-white/10 focus:border-[#C8A97E] focus:outline-none text-sm text-[#F7F5F0] placeholder:text-[#9A958E]/60"
                     />
                   </div>
@@ -480,7 +480,7 @@ export default function PackagesAndBooking({
                 <div className="mt-5 space-y-3 text-xs border-b border-white/10 pb-5">
                   <div className="flex justify-between text-[#D0CBC3]">
                     <span>Base Package ({activePackage.duration})</span>
-                    <span>${activePackage.price.toLocaleString()}</span>
+                    <span>LKR {activePackage.price.toLocaleString()}</span>
                   </div>
 
                   <AnimatePresence initial={false}>
@@ -494,7 +494,7 @@ export default function PackagesAndBooking({
                         className="flex justify-between text-[#9A958E] overflow-hidden"
                       >
                         <span>+ {addon.name}</span>
-                        <span>${addon.price.toLocaleString()}</span>
+                        <span>LKR {addon.price.toLocaleString()}</span>
                       </motion.div>
                     ))}
                   </AnimatePresence>
@@ -557,7 +557,7 @@ export default function PackagesAndBooking({
                       <p className="text-[#D0CBC3]">
                         {booking.packageName} •{' '}
                         <span className="text-[#C8A97E]">
-                          ${booking.total.toLocaleString()}
+                          LKR {booking.total.toLocaleString()}
                         </span>
                       </p>
                       <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#9A958E] pt-1">

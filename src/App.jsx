@@ -6,6 +6,7 @@ import OccasionsSection from './components/OccasionsSection';
 import PortfolioGallery from './components/PortfolioGallery';
 import PackagesAndBooking from './components/PackagesAndBooking';
 import TestimonialsAndFooter from './components/TestimonialsAndFooter';
+import DemoNoticeModal from './components/DemoNoticeModal';
 
 const FAVORITES_STORAGE_KEY = 'lumiere_studio_favorites';
 
@@ -13,6 +14,7 @@ export default function App() {
   const [selectedOccasion, setSelectedOccasion] = useState('all');
   const [bookingOccasion, setBookingOccasion] = useState('weddings');
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+  const [showDemoModal, setShowDemoModal] = useState(true);
   const [favorites, setFavorites] = useState(() => {
     try {
       const saved = localStorage.getItem(FAVORITES_STORAGE_KEY);
@@ -103,6 +105,11 @@ export default function App() {
 
         <TestimonialsAndFooter />
       </main>
+
+      <DemoNoticeModal
+        isOpen={showDemoModal}
+        onClose={() => setShowDemoModal(false)}
+      />
       </div>
     </MotionConfig>
   );

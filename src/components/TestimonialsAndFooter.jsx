@@ -158,15 +158,15 @@ export default function TestimonialsAndFooter() {
             <div className="space-y-2">
               <p className="flex items-center gap-2">
                 <MapPin className="w-3.5 h-3.5 text-[#C8A97E]" />
-                <span>428 Mercer Loft, Suite 4B • Tue–Sun, 9am–7pm</span>
+                <span>42 Ward Place, Cinnamon Gardens, Colombo 07 • Tue–Sun, 9am–7pm</span>
               </p>
               <p className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-[#C8A97E]" />
-                <span>hello@lumiereatelier.demo</span>
+                <span>hello@lumiereatelier.lk</span>
               </p>
               <p className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-[#C8A97E]" />
-                <span>+1 (555) 234-8910</span>
+                <span>+94 11 268 4920</span>
               </p>
             </div>
           </div>

@@ -90,7 +90,7 @@ function TiltOccasionCard({ occ, idx, isActive, onSelect }) {
 
         {/* Top Price Pill */}
         <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-[#0F0F11]/75 backdrop-blur-md border border-white/15 text-[11px] font-medium text-[#DEC5A1]">
-          From ${occ.startingPrice.toLocaleString()}
+          From LKR {occ.startingPrice.toLocaleString()}
         </div>
 
         {/* Bottom Content */}
